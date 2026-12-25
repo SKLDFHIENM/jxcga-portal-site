@@ -1,0 +1,180 @@
+{
+  "at": "2026-12-25T01:37:57.379Z",
+  "steps": [
+    {
+      "no": 1,
+      "action": "打开 admin.html",
+      "result": "显示登录页",
+      "shot": "01_后台登录页.png"
+    },
+    {
+      "no": 2,
+      "action": "点击密码框输入密码 → 点击「登 录」",
+      "result": "进入后台，文档管理空态",
+      "shot": "02_点击登录_进入文档管理.png"
+    },
+    {
+      "no": 3,
+      "action": "点击空态按钮「载入示例」",
+      "result": "文档总数=2，示例 PDF / Word 入列表",
+      "shot": "03_点击载入示例_文档列表2篇.png"
+    },
+    {
+      "no": 4,
+      "action": "点击左侧「首页分区」",
+      "result": "视图切换成功：首页分区，前台文案面板 11 组 / 81 项",
+      "shot": "04_点击首页分区_前台文案面板.png"
+    },
+    {
+      "no": 5,
+      "action": "点击「通知公告 · 版块标题」输入框 → 全选 → 输入「通知与公告」",
+      "result": "输入框值=通知与公告",
+      "shot": "05_点击输入_通知公告标题改通知与公告.png"
+    },
+    {
+      "no": 6,
+      "action": "点击输入「标题强调词=合集」「底部引导主标题=查阅全部成果报告」",
+      "result": "值=合集 / 查阅全部成果报告",
+      "shot": ""
+    },
+    {
+      "no": 7,
+      "action": "点击「横幅徽标」文本域 → 全选 → 输入两行：bi-file-earmark-pdf | PDF 原版 / bi-phone | 手机自适应",
+      "result": "文本域值(2行)=\"bi-file-earmark-pdf | PDF 原版\\nbi-phone | 手机自适应\"",
+      "shot": "06_输入横幅徽标_文本域两行.png"
+    },
+    {
+      "no": 8,
+      "action": "点击输入「单页 · 快捷入口标题=常用入口」并改「快捷入口」文本域为两行",
+      "result": "标题=常用入口；文本域=\"bi-journal-bookmark | 成果报告 | reports.html\\nbi-house-door | 回到首页 | index.html\"",
+      "shot": "07_输入单页快捷入口_文本域两行.png"
+    },
+    {
+      "no": 9,
+      "action": "再依次点击输入 7 个字段（列表页标题 / 全部按钮 / 搜索框提示 / 空态标题 / 404 标题 / 404 按钮 / 页脚技术说明）",
+      "result": "listTitle=成果报告库；listAllLabel=全部报告；listSearchPlaceholder=输入关键词搜索…；listEmptyTitle=还没有发布报告；page404Title=页面走丢了；page404Btn=回到首页；footerTech=离线可用 · 全静态",
+      "shot": ""
+    },
+    {
+      "no": 10,
+      "action": "点击「保存前台文案」",
+      "result": "弹出提示：前台文案已保存，刷新前台即可查看；写入 settings.texts：{\"noticesTitle\":\"通知与公告\",\"reportsTitleEm\":\"合集\",\"ctaTitle\":\"查阅全部成果报告\",\"heroBadges\":[{\"icon\":\"bi-file-earmark-pdf\",\"text\":\"PDF 原版\"},{\"icon\":\"bi-phone\",\"text\":\"手机自适应\"}],\"pageQuickLinks\":[{\"icon\":\"bi-journal-bookmark\",\"text\":\"成果报告\",\"link\":\"reports.html\"},{\"icon\":\"bi-house-door\",\"text\":\"回到首页\",\"link\":\"index.html\"}],\"listTitle\":\"成果报告库\",\"page404Title\":\"页面走丢了\",\"footerTech\":\"离线可用 · 全静态\"}",
+      "shot": "08_点击保存前台文案_绿色提示.png"
+    },
+    {
+      "no": 11,
+      "action": "新标签打开 index.html（未刷新缓存，直接读同一 IndexedDB）",
+      "result": "横幅徽标变为：[\"PDF 原版\",\"手机自适应\"]",
+      "shot": "09_前台首页_保存后顶部.png"
+    },
+    {
+      "no": 12,
+      "action": "滚动到首页「成果报告精选」版块",
+      "result": "版块标题=成果报告 合集；文档卡片=2 张",
+      "shot": "10_首页成果报告精选_改后.png"
+    },
+    {
+      "no": 13,
+      "action": "滚动到首页「通知公告」版块",
+      "result": "版块标题=通知与公告；公告条数=3",
+      "shot": "11_首页通知公告_改后.png"
+    },
+    {
+      "no": 14,
+      "action": "滚动到首页底部引导（CTA）",
+      "result": "主标题=查阅全部成果报告",
+      "shot": "12_首页底部引导_改后.png"
+    },
+    {
+      "no": 15,
+      "action": "滚动到首页页脚",
+      "result": "页脚技术说明=离线可用 · 全静态",
+      "shot": "13_首页页脚_改后.png"
+    },
+    {
+      "no": 16,
+      "action": "点击首页 PDF 报告卡片标题",
+      "result": "跳转 /viewer.html?id=doc-my2blvq1-grzd5b，PDF.js 渲染 canvas=1，标题=教学成果奖成果总结报告（PDF 示例）PDF 文档",
+      "shot": "14_点击报告卡片_在线浏览PDF.png"
+    },
+    {
+      "no": 17,
+      "action": "打开 reports.html",
+      "result": "大标题=成果报告库；浏览器标题=成果报告库 · 2026年教学成果奖；分类=[\"全部报告\",\"成果总结报告\",\"成果支撑材料\",\"其他材料\"]；搜索提示=输入关键词搜索…；卡片=2",
+      "shot": "15_列表页_改后顶部.png"
+    },
+    {
+      "no": 18,
+      "action": "点击分类按钮「成果总结报告」",
+      "result": "高亮=成果总结报告；卡片=2；结果提示=分类：成果总结报告",
+      "shot": "16_点击分类纯_筛选结果.png"
+    },
+    {
+      "no": 19,
+      "action": "点击分类「全部报告」→ 点击搜索框输入「示例」",
+      "result": "关键词=示例；卡片=2；结果提示=全部分类 · 关键词：示例",
+      "shot": "17_点击搜索框输入示例_实时筛选.png"
+    },
+    {
+      "no": 20,
+      "action": "搜索框改输入「不存在的关键词xyz」",
+      "result": "空态显示=true；标题=没有找到匹配的报告；说明=请尝试更换关键词，或切换其他分类查看。",
+      "shot": "18_列表页_搜索无结果空态.png"
+    },
+    {
+      "no": 21,
+      "action": "清空搜索 → 排序下拉选择「日期最新」",
+      "result": "结果提示=全部分类已按所选方式排序",
+      "shot": ""
+    },
+    {
+      "no": 22,
+      "action": "打开 page.html?p=intro",
+      "result": "侧栏标题=常用入口；快捷入口=[\"成果报告→reports.html\",\"回到首页→index.html\"]；底部=已是第一篇下一篇：组织机构",
+      "shot": "19_单页_改后_常用入口.png"
+    },
+    {
+      "no": 23,
+      "action": "点击单页侧栏「组织机构」",
+      "result": "跳转=/page.html?p=org；大标题=组织机构；高亮=组织机构",
+      "shot": "20_点击侧栏栏目_组织机构.png"
+    },
+    {
+      "no": 24,
+      "action": "打开不存在的单页 page.html?p=zzz",
+      "result": "面包屑=页面不存在；大标题=页面走丢了；正文=没有找到这个页面；按钮=回到首页",
+      "shot": "21_404页面_改后.png"
+    },
+    {
+      "no": 25,
+      "action": "点击顶部导航「成果奖简介」",
+      "result": "跳转=/page.html?p=intro，大标题=成果奖简介",
+      "shot": "22_点击顶部导航_成果奖简介.png"
+    },
+    {
+      "no": 26,
+      "action": "回到首页点击 Hero 主按钮「浏览成果报告」",
+      "result": "跳转=/reports.html",
+      "shot": ""
+    },
+    {
+      "no": 27,
+      "action": "点击「恢复默认」",
+      "result": "弹出确认框：恢复默认前台文案",
+      "shot": "23_点击恢复默认_确认弹窗.png"
+    },
+    {
+      "no": 28,
+      "action": "点击确认框「确定」",
+      "result": "提示=已恢复默认前台文案，刷新前台即可查看；settings.texts.noticesTitle=通知公告；表单回填=通知公告；徽标恢复 3 条",
+      "shot": "24_点击确定_已恢复默认提示.png"
+    },
+    {
+      "no": 29,
+      "action": "刷新前台 index.html 查看恢复结果",
+      "result": "通知公告标题=通知公告；徽标=3 个；报告版块=成果报告 精选",
+      "shot": "25_前台恢复默认_通知公告.png"
+    }
+  ],
+  "errs": []
+}

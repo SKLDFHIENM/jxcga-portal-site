@@ -1,0 +1,16 @@
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# 依赖与构建产物（本项目零构建，正常不会出现）
+node_modules/
+dist/
+*.zip
+*.log
+
+# 本地临时
+.tmp/

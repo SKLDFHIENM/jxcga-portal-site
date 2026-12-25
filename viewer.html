@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>文档浏览 · 教学成果奖</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/viewer.css">
+</head>
+<body class="viewer-page">
+  <header class="v-topbar">
+    <a class="v-back" href="index.html" id="backLink" title="返回报告列表">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>返回列表</span>
+    </a>
+    <div class="v-title" id="docTitle">正在加载…</div>
+    <div class="v-tools">
+      <button class="v-btn standalone" id="btnSidebar" title="显示 / 隐藏目录" aria-label="显示或隐藏目录">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <div class="v-group" title="翻页">
+        <button class="v-btn" id="btnPrev" title="上一页 (←)" aria-label="上一页">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <input class="v-page-input" id="pageInput" type="number" min="1" value="1" aria-label="当前页码">
+        <span class="v-page-total">/ <span id="pageCount">–</span></span>
+        <button class="v-btn" id="btnNext" title="下一页 (→)" aria-label="下一页">
+          <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="v-group" title="缩放">
+        <button class="v-btn" id="btnZoomOut" title="缩小 (-)" aria-label="缩小">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+        </button>
+        <span class="v-zoom-label" id="zoomLabel">100%</span>
+        <button class="v-btn" id="btnZoomIn" title="放大 (+)" aria-label="放大">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button class="v-btn" id="btnFitWidth" title="适应宽度" aria-label="适应宽度">
+          <svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3M7 12h10"/></svg>
+        </button>
+      </div>
+      <div class="sep"></div>
+      <button class="v-btn standalone" id="btnDownload" title="下载原文件" aria-label="下载原文件">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+        <span class="v-label">下载</span>
+      </button>
+      <button class="v-btn standalone hide-sm" id="btnPrint" title="打印文档" aria-label="打印文档">
+        <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
+      </button>
+      <button class="v-btn standalone hide-sm" id="btnFullscreen" title="全屏阅读" aria-label="全屏阅读">
+        <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="v-body">
+    <aside class="v-sidebar collapsed" id="sidebar" aria-label="文档导航">
+      <div class="v-tabs">
+        <button class="v-tab active" data-tab="outline" id="tabOutline">目录</button>
+        <button class="v-tab" data-tab="thumbs" id="tabThumbs">缩略图</button>
+      </div>
+      <div class="v-panes">
+        <div class="v-pane" id="paneOutline">
+          <div class="v-pane-hint">正在读取文档目录…</div>
+        </div>
+        <div class="v-pane hidden" id="paneThumbs">
+          <div class="thumb-list" id="thumbList"></div>
+        </div>
+      </div>
+    </aside>
+    <div class="v-backdrop" id="backdrop"></div>
+
+    <main class="v-main" id="scrollArea" tabindex="-1">
+      <div class="pdf-container hidden" id="pdfContainer"></div>
+      <div class="docx-container hidden" id="docxContainer"></div>
+    </main>
+
+    <div class="v-overlay" id="overlay">
+      <div class="v-state-card" id="loadingCard">
+        <div class="spinner"></div>
+        <h3>正在加载文档…</h3>
+        <p id="loadingText">首次打开需要解析文档，请稍候</p>
+      </div>
+      <div class="v-state-card hidden" id="errorCard">
+        <div class="state-icon">!</div>
+        <h3 id="errorTitle">文档加载失败</h3>
+        <p id="errorText"></p>
+        <p class="v-error-detail hidden" id="errorDetail"></p>
+        <div class="state-actions">
+          <a class="btn" href="index.html">返回列表</a>
+          <button class="btn btn-primary" id="btnRetry">重新加载</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="libs/pdfjs/pdf.min.js"></script>
+  <script src="libs/jszip/jszip.min.js"></script>
+  <script src="libs/docx-preview/docx-preview.min.js"></script>
+  <script src="assets/js/sha256.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/viewer.js"></script>
+</body>
+</html>

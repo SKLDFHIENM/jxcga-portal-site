@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="教学成果奖 · 成果展示与在线查阅">
+  <meta name="theme-color" content="#0b1e45">
+  <title>教学成果奖 · 首页</title>
+  <link rel="icon" id="favicon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="libs/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="libs/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="libs/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="libs/aos/aos.css">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="site-body page-home" data-page="home" data-theme="royal">
+
+  <!-- 顶部导航 -->
+  <header class="site-navbar" id="siteNavbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <img class="brand-logo" id="brandLogo" src="assets/img/logo-default.svg" alt="站点 LOGO">
+        <span class="brand-text">
+          <strong id="siteTitle">2026年教学成果奖</strong>
+          <small id="siteSubtitle">TEACHING ACHIEVEMENT AWARDS</small>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false"><i class="bi bi-list"></i></button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航"></nav>
+      <div class="nav-extra">
+        <a class="nav-admin" id="adminLink" href="admin.html" title="进入后台管理"><i class="bi bi-sliders"></i><span id="adminLinkText">后台管理</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏 Banner -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="swiper hero-swiper hidden" id="heroSwiper">
+          <div class="swiper-wrapper" id="heroSlides"></div>
+          <div class="swiper-pagination" id="heroDots"></div>
+        </div>
+        <div class="hero-fallback">
+          <span class="orb orb-1"></span>
+          <span class="orb orb-2"></span>
+          <span class="orb orb-3"></span>
+          <span class="hero-ring ring-1"></span>
+          <span class="hero-ring ring-2"></span>
+          <span class="hero-grid-lines"></span>
+        </div>
+        <div class="hero-shade"></div>
+      </div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-aos="fade-up"><i class="bi bi-award-fill"></i><span id="heroKicker">Teaching Achievement Awards</span></p>
+          <h1 id="heroTitle" data-aos="fade-up" data-aos-delay="90">教学成果奖成果总结报告</h1>
+          <p class="hero-sub" id="heroSub" data-aos="fade-up" data-aos-delay="170">成果总结报告 · 在线查阅</p>
+          <p class="hero-intro" id="heroIntro" data-aos="fade-up" data-aos-delay="240">集中展示教学成果奖申报材料，支持 PDF 与 Word 文档在线原版浏览，欢迎查阅。</p>
+          <div class="hero-actions" data-aos="fade-up" data-aos-delay="310">
+            <a class="btn-hero-primary" id="heroPrimary" href="reports.html"><span>浏览成果报告</span><i class="bi bi-arrow-right"></i></a>
+            <a class="btn-hero-ghost" id="heroSecondary" href="#notices"><i class="bi bi-megaphone"></i><span>查看通知公告</span></a>
+          </div>
+          <div class="hero-badges" id="heroBadges" data-aos="fade-up" data-aos-delay="380">
+            <span><i class="bi bi-file-earmark-pdf"></i>PDF 原版渲染</span>
+            <span><i class="bi bi-file-earmark-word"></i>Word 在线还原</span>
+            <span><i class="bi bi-phone"></i>手机 / 平板自适应</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <div class="mock-doc mock-doc-back">
+            <span class="mock-tag">DOCX</span>
+            <i style="width:62%"></i><i style="width:88%"></i><i style="width:74%"></i><i style="width:84%"></i><i style="width:52%"></i>
+          </div>
+          <div class="mock-doc mock-doc-front">
+            <span class="mock-tag pdf">PDF</span>
+            <i style="width:70%"></i><i style="width:92%"></i><i style="width:60%"></i><i style="width:86%"></i><i style="width:78%"></i><i style="width:44%"></i>
+            <div class="mock-seal"><i class="bi bi-award-fill"></i></div>
+          </div>
+          <div class="mock-float float-a" id="heroFloatA"><i class="bi bi-patch-check-fill"></i><div><b>在线原版浏览</b><span>PDF · Word 即点即看</span></div></div>
+          <div class="mock-float float-b" id="heroFloatB"><i class="bi bi-phone-fill"></i><div><b>全端自适应</b><span>手机 · 平板 · 大屏</span></div></div>
+        </div>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,48 C240,96 420,8 720,34 C1010,60 1210,96 1440,42 L1440,90 L0,90 Z"></path></svg>
+      </div>
+    </section>
+
+    <!-- 成果奖简介（首页简介分区，可在后台「首页分区」中配置 / 隐藏） -->
+    <section class="section home-intro" id="intro">
+      <div class="wrap intro-grid">
+        <div class="intro-visual" data-aos="fade-right">
+          <div class="intro-visual-inner" id="introVisual"></div>
+        </div>
+        <div class="intro-copy" data-aos="fade-left">
+          <span class="sec-eyebrow" id="introEyebrow"><i class="bi bi-bank"></i> About the Award</span>
+          <h2 id="introTitle">国家教学成果奖简介</h2>
+          <div class="intro-text" id="introText"></div>
+          <ul class="intro-points" id="introPoints"></ul>
+          <div class="intro-actions" id="introActions">
+            <a class="btn-intro" id="introBtn" href="page.html?p=intro"><span>查看完整简介</span><i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 成果报告精选 -->
+    <section class="section home-docs" id="reports">
+      <div class="wrap">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-title">
+            <span class="sec-eyebrow" id="reportsEyebrow"><i class="bi bi-bookmark-star"></i> Featured Reports</span>
+            <h2 id="reportsTitle">成果报告 <em>精选</em></h2>
+            <p id="reportsSubtitle">汇聚教学改革与育人实践成果，点击即可在线原版阅读</p>
+          </div>
+          <a class="sec-more" id="reportsMore" href="reports.html"><span id="reportsMoreText">查看全部报告</span><i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="home-doc-grid" id="homeDocs"></div>
+        <div class="home-empty hidden" id="homeDocsEmpty">
+          <div class="home-empty-ico"><i class="bi bi-inboxes"></i></div>
+          <h3 id="reportsEmptyTitle">暂未发布成果报告</h3>
+          <p id="homeEmptyText">管理员可进入后台管理上传 PDF / Word 文档，发布后将在此展示。</p>
+          <a class="btn btn-primary" id="homeEmptyAdmin" href="admin.html">进入后台管理</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 通知公告 -->
+    <section class="section home-notices" id="notices">
+      <div class="wrap">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-title">
+            <span class="sec-eyebrow" id="noticesEyebrow"><i class="bi bi-megaphone"></i> Notices</span>
+            <h2 id="noticesTitle">通知公告</h2>
+            <p id="noticesSubtitle">教学成果奖评选、申报与展示工作的最新动态</p>
+          </div>
+        </div>
+        <div class="notice-list" id="noticeList" data-aos="fade-up"></div>
+      </div>
+    </section>
+
+    <!-- 自定义栏目分区（后台「首页分区」中配置：奖励类别 / 政策文件 / 评审动态 / 申报指南 …） -->
+    <div class="home-zones" id="homeZones"></div>
+
+    <!-- 成果风采 -->
+    <section class="section home-gallery hidden" id="gallery">
+      <div class="wrap">
+        <div class="section-head" data-aos="fade-up">
+          <div class="section-title">
+            <span class="sec-eyebrow" id="galleryEyebrow"><i class="bi bi-images"></i> Gallery</span>
+            <h2 id="galleryTitle">成果风采</h2>
+            <p id="gallerySubtitle">记录教学改革与成果建设的精彩瞬间</p>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 底部 CTA -->
+    <section class="home-cta" id="homeCta" data-aos="fade-up">
+      <div class="wrap cta-inner">
+        <div class="cta-copy">
+          <span class="cta-kicker" id="ctaKicker">Reports Library</span>
+          <h2 id="ctaTitle">查阅完整成果报告库</h2>
+          <p id="ctaSubtitle">支持分类筛选、关键词检索，PDF 与 Word 文档在线原版浏览</p>
+        </div>
+        <a class="btn-cta" id="ctaButton" href="reports.html"><span id="ctaButtonText">进入报告库</span><i class="bi bi-arrow-right"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <div class="footer-brand">
+        <img class="footer-logo" id="footerLogo" src="assets/img/logo-default.svg" alt="LOGO">
+        <div>
+          <strong id="footerTitle">2026年教学成果奖</strong>
+          <p id="footerDesc">集中展示教学成果奖申报材料，支持 PDF 与 Word 文档在线原版浏览。</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 id="footerNavTitle">快速导航</h4>
+        <div class="footer-nav" id="footerNav"></div>
+      </div>
+      <div class="footer-col">
+        <h4 id="footerContactTitle">联系我们</h4>
+        <p id="footerContact" class="footer-contact"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap footer-bottom-inner">
+        <span id="footerText">© 2026 教学成果奖评审办公室</span>
+        <span class="footer-tech" id="footerTech">HTML5 · PDF.js · docx-preview · 支持离线运行</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 图片灯箱 -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+    <button class="lightbox-close" id="lightboxClose" aria-label="关闭"><i class="bi bi-x-lg"></i></button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <button class="back-top" id="backTop" type="button" aria-label="返回顶部"><i class="bi bi-arrow-up"></i></button>
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="libs/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="libs/swiper/swiper-bundle.min.js"></script>
+  <script src="libs/aos/aos.js"></script>
+  <script src="assets/js/sha256.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

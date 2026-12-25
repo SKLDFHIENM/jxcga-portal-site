@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="教学成果奖成果报告在线查阅">
+  <meta name="theme-color" content="#0b1e45">
+  <title>成果报告 · 教学成果奖</title>
+  <link rel="icon" id="favicon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="libs/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="libs/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="libs/aos/aos.css">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="site-body page-reports" data-page="reports" data-theme="royal">
+
+  <header class="site-navbar" id="siteNavbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <img class="brand-logo" id="brandLogo" src="assets/img/logo-default.svg" alt="站点 LOGO">
+        <span class="brand-text">
+          <strong id="siteTitle">2026年教学成果奖</strong>
+          <small id="siteSubtitle">TEACHING ACHIEVEMENT AWARDS</small>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false"><i class="bi bi-list"></i></button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航"></nav>
+      <div class="nav-extra">
+        <a class="nav-admin" id="adminLink" href="admin.html" title="进入后台管理"><i class="bi bi-sliders"></i><span id="adminLinkText">后台管理</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="page-banner-bg" aria-hidden="true">
+        <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="hero-grid-lines"></span>
+      </div>
+      <div class="wrap page-banner-inner">
+        <nav class="crumbs" aria-label="当前位置">
+          <a href="index.html"><i class="bi bi-house-door"></i> <span id="crumbHome">首页</span></a>
+          <span>/</span>
+          <span class="current" id="crumbCurrent">成果报告</span>
+        </nav>
+        <h1 id="pageTitle">成果报告</h1>
+        <p id="pageIntro">集中展示教学成果奖申报材料，支持 PDF 与 Word 文档在线原版浏览</p>
+      </div>
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,40 C260,80 460,4 760,28 C1040,50 1230,78 1440,34 L1440,70 L0,70 Z"></path></svg>
+      </div>
+    </section>
+
+    <section class="reports-main" id="reports">
+      <div class="wrap">
+        <div class="cat-bar-wrap" data-aos="fade-up">
+          <div class="cat-bar" id="catBar" role="tablist" aria-label="报告分类"></div>
+        </div>
+
+        <div class="toolbar" data-aos="fade-up" data-aos-delay="60">
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input class="input" id="searchInput" type="search" placeholder="搜索报告标题、作者或摘要…" autocomplete="off" aria-label="搜索报告">
+          </div>
+          <select class="select sort-select" id="sortSelect" aria-label="排序方式">
+            <option value="default" id="sortOptDefault">默认排序</option>
+            <option value="date-desc" id="sortOptDateDesc">日期最新</option>
+            <option value="date-asc" id="sortOptDateAsc">日期最早</option>
+            <option value="title" id="sortOptTitle">按标题排序</option>
+          </select>
+        </div>
+
+        <div class="result-line" id="resultLine"></div>
+        <div class="doc-list" id="docList" aria-live="polite"></div>
+
+        <div class="empty hidden" id="emptyState">
+          <div class="empty-icon"><i class="bi bi-inbox"></i></div>
+          <h3 id="emptyTitle">暂无可查阅的成果报告</h3>
+          <p id="emptyText">管理员可进入后台管理上传 PDF / Word 文档，文档发布后会显示在这里。</p>
+          <a class="btn btn-primary" id="emptyAdminBtn" href="admin.html">进入后台管理</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <div class="footer-brand">
+        <img class="footer-logo" id="footerLogo" src="assets/img/logo-default.svg" alt="LOGO">
+        <div>
+          <strong id="footerTitle">2026年教学成果奖</strong>
+          <p id="footerDesc">集中展示教学成果奖申报材料，支持 PDF 与 Word 文档在线原版浏览。</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 id="footerNavTitle">快速导航</h4>
+        <div class="footer-nav" id="footerNav"></div>
+      </div>
+      <div class="footer-col">
+        <h4 id="footerContactTitle">联系我们</h4>
+        <p id="footerContact" class="footer-contact"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap footer-bottom-inner">
+        <span id="footerText">© 2026 教学成果奖评审办公室</span>
+        <span class="footer-tech" id="footerTech">HTML5 · PDF.js · docx-preview · 支持离线运行</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="返回顶部"><i class="bi bi-arrow-up"></i></button>
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="libs/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="libs/aos/aos.js"></script>
+  <script src="assets/js/sha256.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
